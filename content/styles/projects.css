@@ -1,0 +1,56 @@
+main.container {
+    padding-top: 7rem;
+    padding-bottom: 3rem;
+}
+
+main h1,
+main h2 {
+    color: var(--color-white);
+    text-align: center;
+}
+
+main h2 {
+    padding-top: 3rem;
+}
+
+main .intro {
+    text-align: center;
+    padding: 1rem 0 2rem;
+}
+
+main .intro a {
+    color: var(--color-white);
+}
+
+.project-entry {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: var(--color-white);
+    scroll-margin-top: 6rem;
+}
+
+.project-entry img {
+    width: 220px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.project-entry h3 {
+    padding-bottom: 0.5rem;
+}
+
+@media (max-width: 767px) {
+    .project-entry {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .project-entry img {
+        width: 100%;
+    }
+}
