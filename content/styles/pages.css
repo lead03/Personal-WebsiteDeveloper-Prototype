@@ -1,0 +1,75 @@
+/* Complementa about.css en las páginas de cada sección */
+section.default + section.default {
+    border-top: 1px solid #dfe6ee;
+}
+
+section.default:nth-of-type(even) {
+    background-color: #eef3f7;
+}
+
+section.default {
+    scroll-margin-top: 3rem;
+}
+
+section#hightlighted {
+    padding-bottom: 3rem;
+}
+
+.capture {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #2c3e50;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.capture:hover {
+    transform: translateY(-8px);
+}
+
+.capture-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+}
+
+.capture-bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.capture-bar i:nth-child(2) {
+    background: #febc2e;
+}
+
+.capture-bar i:nth-child(3) {
+    background: #28c840;
+}
+
+.capture img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+}
+
+.capture-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    background: rgba(17, 17, 17, 0.75);
+    color: var(--color-white);
+    font-size: 0.85rem;
+}

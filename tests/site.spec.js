@@ -1,14 +1,10 @@
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/index.html', '/about-me.html', '/projects.html'];
-const SECTIONS = ['stack', 'experience', 'portfolio', 'whats-next'];
+const SECTION_PAGES = ['technologies', 'experience', 'projects', 'about-me', 'whats-next'];
+const PAGES = ['/index.html', ...SECTION_PAGES.map((name) => `/${name}.html`)];
 
 const bodyOverflow = (page) => page.evaluate(() => document.body.style.overflow);
 const scrollY = (page) => page.evaluate(() => window.scrollY);
-const sectionTop = (page, id) =>
-    // Math.abs evita que un -0 falle contra 0
-    page.evaluate((id) => Math.abs(Math.round(document.getElementById(id).getBoundingClientRect().top)), id);
-
 // El scroll queda bloqueado mientras dura la animación de las letras
 async function waitForIntro(page) {
     await expect.poll(() => bodyOverflow(page), { timeout: 20000 }).toBe('auto');
@@ -34,20 +30,40 @@ test.describe('Intro y scroll', () => {
 });
 
 test.describe('Navegación', () => {
-    for (const id of SECTIONS) {
-        test(`el menú de index lleva a #${id}`, async ({ page }) => {
+    for (const name of SECTION_PAGES) {
+        test(`el menú lleva a la página ${name}`, async ({ page }) => {
             await page.goto('/index.html');
             await waitForIntro(page);
-            await page.locator(`#navbar .right-items a[href="#${id}"]`).click();
-            await expect.poll(() => sectionTop(page, id)).toBe(0);
-        });
-
-        test(`el menú de about-me lleva a #${id}`, async ({ page }) => {
-            await page.goto('/about-me.html');
-            await page.locator(`#navbar a[href="./index.html#${id}"]`).click();
-            await expect.poll(() => sectionTop(page, id)).toBe(0);
+            await page.locator(`#navbar .right-items a[href="./${name}.html"]`).click();
+            await expect(page).toHaveURL(new RegExp(`/${name}\\.html$`));
+            await expect(page.locator('#header h1, #main-header h1').first()).toBeVisible();
         });
     }
+
+    test('al llegar con ancla al inicio se salta la intro y cae en la sección', async ({ page }) => {
+        await page.goto('/index.html#portfolio');
+        expect(await bodyOverflow(page)).toBe('auto');
+        await expect(page.locator('#portfolio')).toBeInViewport();
+    });
+});
+
+test.describe('Portfolio', () => {
+    test('cada captura se abre en grande', async ({ page }) => {
+        await page.goto('/projects.html');
+        const captures = page.locator('.capture');
+        await expect(captures).toHaveCount(4);
+
+        await captures.first().click();
+        await expect(page.locator('#captureModal')).toHaveClass(/show/);
+        await expect(page.locator('#captureImage')).toHaveAttribute('src', /projects-veterinarian/);
+    });
+
+    test('no hay links a código de GitHub', async ({ page }) => {
+        for (const path of PAGES) {
+            await page.goto(path);
+            await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
+        }
+    });
 });
 
 test.describe('Recursos y enlaces', () => {
@@ -75,13 +91,14 @@ test.describe('Recursos y enlaces', () => {
 });
 
 test.describe('Contenido y enlaces', () => {
-    test('el menú móvil se cierra al elegir una sección', async ({ page }) => {
+    test('el menú móvil funciona y queda cerrado al cambiar de página', async ({ page }) => {
         await page.setViewportSize({ width: 375, height: 800 });
         await page.goto('/index.html');
         await waitForIntro(page);
         await page.locator('.navbar-toggler').click();
         await expect(page.locator('#navbarNav')).toHaveClass(/show/);
-        await page.locator('#navbarNav a[href="#portfolio"]').click();
+        await page.locator('#navbarNav a[href="./projects.html"]').click();
+        await expect(page).toHaveURL(/projects\.html$/);
         await expect(page.locator('#navbarNav')).not.toHaveClass(/show/);
     });
 

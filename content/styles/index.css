@@ -597,7 +597,7 @@ body::before {
 
 #portfolio .custom-card-image.card2 {
     position: relative;
-    background: url("../images/nebula.jpg");
+    background: url("../images/projects-winform.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -615,7 +615,7 @@ body::before {
 
 #portfolio .custom-card-image.card4 {
     position: relative;
-    background: url("../images/myself.jpg");
+    background: url("../images/nebula.jpg");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -660,4 +660,25 @@ body::before {
     #portfolio .section-container {
         grid-template-columns: 1fr 1fr 1fr 1fr;
     }
+}
+/* Botón hacia la página de cada sección */
+.section-more {
+    text-align: center;
+    margin: 0;
+    padding: 2rem 1rem;
+}
+
+.section-more a {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: 2px solid var(--color-white);
+    border-radius: 50px;
+    color: var(--color-white);
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.section-more a:hover {
+    background-color: var(--color-white);
+    color: var(--color-blackblue);
 }

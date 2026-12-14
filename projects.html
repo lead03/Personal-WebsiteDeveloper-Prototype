@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="description" content="Projects and current learning goals of Leandro Duhart, full-stack developer.">
-    <title>Projects - Leandro Duhart</title>
+    <meta name="description" content="Personal portfolio of Leandro Duhart, with screenshots of each project.">
+    <title>Personal Portfolio - Leandro Duhart</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Fontawesome -->
@@ -19,7 +19,8 @@
     <link rel="stylesheet" type="text/css" href="content/styles/global.css">
     <link rel="stylesheet" type="text/css" href="content/styles/navbar.css">
     <link rel="stylesheet" type="text/css" href="content/styles/footer.css">
-    <link rel="stylesheet" type="text/css" href="content/styles/projects.css">
+    <link rel="stylesheet" type="text/css" href="content/styles/about.css">
+    <link rel="stylesheet" type="text/css" href="content/styles/pages.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,19 +68,19 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav right-items ms-auto">
                     <li class="nav-item">
-                        <a href="./index.html#stack" class="nav-link">Technologies</a>
+                        <a href="./technologies.html" class="nav-link">Technologies</a>
                     </li>
                     <li class="nav-item">
-                        <a href="./index.html#experience" class="nav-link">My experience</a>
+                        <a href="./experience.html" class="nav-link">My experience</a>
                     </li>
                     <li class="nav-item">
-                        <a href="./index.html#portfolio" class="nav-link">Personal portfolio</a>
+                        <a href="./projects.html" class="nav-link active" aria-current="page">Personal portfolio</a>
                     </li>
                     <li class="nav-item">
                         <a href="./about-me.html" class="nav-link">About me</a>
                     </li>
                     <li class="nav-item">
-                        <a href="./index.html#whats-next" class="nav-link">What's next</a>
+                        <a href="./whats-next.html" class="nav-link">What's next</a>
                     </li>
                 </ul>
 
@@ -103,70 +104,134 @@
         </div>
     </nav>
 
-    <main class="container">
-        <h1>Projects</h1>
-        <p class="intro"><a href="./index.html#portfolio">&larr; Back to the home page</a></p>
+    <section id="header" class="container">
+        <div class="row align-items-center">
+            <div class="col-md-12 col-lg-12 col-xl-6 image">
+                <img src="./content/images/projects-art-gallery.png" alt="Gallery project" class="shadow circular--square">
+            </div>
+            <div class="col-md-12 col-lg-12 col-xl-6 text-content">
+                <h1 class="mt-4 mt-xl-0">Personal Portfolio</h1>
+                <p>
+                    A selection of things I have built, shown through screenshots.
+                </p>
+                <p>
+                    Pick any capture to see it in full size.
+                </p>
+            </div>
+        </div>
+    </section>
 
-        <!-- MOCK: reemplazar proyectos, textos, imágenes y links -->
-        <article id="project-1" class="project-entry">
-            <img src="./content/images/projects-veterinarian.png" alt="VetCare Manager" loading="lazy">
-            <div>
-                <h3>VetCare Manager</h3>
-                <p>Appointments, medical records and billing for a veterinary clinic. Built with .NET and SQL Server.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
-            </div>
-        </article>
-        <article id="project-2" class="project-entry">
-            <img src="./content/images/nebula.jpg" alt="Nebula Dashboard" loading="lazy">
-            <div>
-                <h3>Nebula Dashboard</h3>
-                <p>Real-time metrics dashboard with configurable widgets. Built with React and ASP.NET Core.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
-            </div>
-        </article>
-        <article id="project-3" class="project-entry">
-            <img src="./content/images/projects-art-gallery.png" alt="Art Gallery Online" loading="lazy">
-            <div>
-                <h3>Art Gallery Online</h3>
-                <p>Catalog and online sales for independent artists, with an admin panel and image optimization.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
-            </div>
-        </article>
-        <article id="project-4" class="project-entry">
-            <img src="./content/images/myself.jpg" alt="Creative Lab" loading="lazy">
-            <div>
-                <h3>Creative Lab</h3>
-                <p>Collection of generative art experiments and small interactive games running in the browser.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
-            </div>
-        </article>
+    <section id="quote" class="container">
+        <div class="quote-elements">
+            <h1>
+                Simplicity is <span class="highlight">prerequisite</span> for <span class="highlight">reliability</span>.
+            </h1>
+            <h4 class="author">&mdash; Edsger W. Dijkstra<br><em class="book">How do we tell truths that might hurt?</em></h4>
+        </div>
+    </section>
 
-        <h2>What I'm learning next</h2>
-        <article id="next-frontend" class="project-entry">
-            <img src="./content/images/projects-art-gallery.png" alt="Mastering Frontend" loading="lazy">
-            <div>
-                <h3>Mastering Frontend</h3>
-                <p>Building a component library in React and porting one dashboard to Angular to compare both.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
+    <!-- MOCK: reemplazar proyectos, textos y capturas (las actuales son imágenes de ejemplo) -->
+    <section id="project-1" class="container default">
+        <div class="row align-items-center">
+            <div class="col-md-12 col-lg-12 col-xl-6">
+                <button type="button" class="capture shadow" data-bs-toggle="modal" data-bs-target="#captureModal"
+                    data-capture="./content/images/projects-veterinarian.png" data-title="VetCare Manager">
+                    <span class="capture-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img src="./content/images/projects-veterinarian.png" alt="Screenshot of VetCare Manager" loading="lazy">
+                    <span class="capture-hint">Click to enlarge</span>
+                </button>
             </div>
-        </article>
-        <article id="next-creative" class="project-entry">
-            <img src="./content/images/projects-winform.png" alt="Creative Coding Adventures" loading="lazy">
-            <div>
-                <h3>Creative Coding Adventures</h3>
-                <p>Publishing one generative art sketch per month with canvas and shaders.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
+            <div class="col-md-12 col-lg-12 col-xl-6 text-content">
+                <h2 class="mt-4 mt-xl-0">VetCare Manager</h2>
+                <p>
+                    Appointments, medical records and billing for a veterinary clinic. Built with .NET and SQL Server.
+                </p>
+                <p>
+                    Front desk staff book a visit in a few clicks and vets see the full history of each patient.
+                </p>
             </div>
-        </article>
-        <article id="next-lowlevel" class="project-entry">
-            <img src="./content/images/projects-veterinarian.png" alt="Diving Deeper into Low-Level Programming" loading="lazy">
-            <div>
-                <h3>Diving Deeper into Low-Level Programming</h3>
-                <p>Writing a tiny emulator in C to understand memory, registers and instruction sets.</p>
-                <a href="https://github.com/lead03" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+    </section>
+
+    <section id="project-2" class="container default">
+        <div class="row align-items-center flex-xl-row-reverse">
+            <div class="col-md-12 col-lg-12 col-xl-6">
+                <button type="button" class="capture shadow" data-bs-toggle="modal" data-bs-target="#captureModal"
+                    data-capture="./content/images/projects-winform.png" data-title="Nebula Dashboard">
+                    <span class="capture-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img src="./content/images/projects-winform.png" alt="Screenshot of Nebula Dashboard" loading="lazy">
+                    <span class="capture-hint">Click to enlarge</span>
+                </button>
             </div>
-        </article>
-    </main>
+            <div class="col-md-12 col-lg-12 col-xl-6 text-content">
+                <h2 class="mt-4 mt-xl-0">Nebula Dashboard</h2>
+                <p>
+                    Metrics dashboard with pivot tables and conditional formatting rules.
+                </p>
+                <p>
+                    Teams compare periods side by side and spot what changed without exporting to a spreadsheet.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="project-3" class="container default">
+        <div class="row align-items-center">
+            <div class="col-md-12 col-lg-12 col-xl-6">
+                <button type="button" class="capture shadow" data-bs-toggle="modal" data-bs-target="#captureModal"
+                    data-capture="./content/images/projects-art-gallery.png" data-title="Art Gallery Online">
+                    <span class="capture-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img src="./content/images/projects-art-gallery.png" alt="Screenshot of Art Gallery Online" loading="lazy">
+                    <span class="capture-hint">Click to enlarge</span>
+                </button>
+            </div>
+            <div class="col-md-12 col-lg-12 col-xl-6 text-content">
+                <h2 class="mt-4 mt-xl-0">Art Gallery Online</h2>
+                <p>
+                    Catalog and online sales for independent artists, with an admin panel and image optimization.
+                </p>
+                <p>
+                    The layout lets the artwork breathe and loads quickly on mobile.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="project-4" class="container default">
+        <div class="row align-items-center flex-xl-row-reverse">
+            <div class="col-md-12 col-lg-12 col-xl-6">
+                <button type="button" class="capture shadow" data-bs-toggle="modal" data-bs-target="#captureModal"
+                    data-capture="./content/images/nebula.jpg" data-title="Creative Lab">
+                    <span class="capture-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img src="./content/images/nebula.jpg" alt="Screenshot of Creative Lab" loading="lazy">
+                    <span class="capture-hint">Click to enlarge</span>
+                </button>
+            </div>
+            <div class="col-md-12 col-lg-12 col-xl-6 text-content">
+                <h2 class="mt-4 mt-xl-0">Creative Lab</h2>
+                <p>
+                    Collection of generative art experiments and small interactive games running in the browser.
+                </p>
+                <p>
+                    My playground to try ideas that later make their way into other projects.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="captureModal" tabindex="-1" aria-labelledby="captureTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="captureTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="captureImage" class="img-fluid d-block mx-auto" src="./content/images/nebula.jpg" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <div class="footer-content">
@@ -193,17 +258,17 @@
                 <ul>
                     <li>
                         <p>
-                            <a href="./index.html#portfolio">Projects</a>
+                            <a href="./projects.html">Projects</a>
                         </p>
                     </li>
                     <li>
                         <p>
-                            <a href="./index.html#stack">Technologies</a>
+                            <a href="./technologies.html">Technologies</a>
                         </p>
                     </li>
                     <li>
                         <p>
-                            <a href="./index.html#whats-next">What's Next</a>
+                            <a href="./whats-next.html">What's Next</a>
                         </p>
                     </li>
                 </ul>
@@ -222,6 +287,7 @@
         integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
         crossorigin="anonymous"></script>
     <script src="content/scripts/navbar.js"></script>
+    <script src="content/scripts/captures.js"></script>
 </body>
 
 </html>
