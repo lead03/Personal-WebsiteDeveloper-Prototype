@@ -468,6 +468,12 @@ body::before {
 #experience .experience-item h3 {
     font-size: 1.4em;
     margin-bottom: 0.5rem;
+    padding-bottom: 0;
+}
+
+#experience .experience-meta {
+    font-style: italic;
+    color: var(--primary-color);
 }
 
 #experience .experience-item p {

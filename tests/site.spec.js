@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/index.html', '/about-me.html'];
+const PAGES = ['/index.html', '/about-me.html', '/projects.html'];
 const SECTIONS = ['stack', 'experience', 'portfolio', 'whats-next'];
 
 const bodyOverflow = (page) => page.evaluate(() => document.body.style.overflow);
@@ -74,11 +74,8 @@ test.describe('Recursos y enlaces', () => {
     }
 });
 
-// Fallas conocidas: test.fail() espera que fallen. Cuando se arregle una, Playwright lo avisa
-// y hay que quitar la marca.
-test.describe('Fallas conocidas', () => {
+test.describe('Contenido y enlaces', () => {
     test('el menú móvil se cierra al elegir una sección', async ({ page }) => {
-        test.fail();
         await page.setViewportSize({ width: 375, height: 800 });
         await page.goto('/index.html');
         await waitForIntro(page);
@@ -88,30 +85,31 @@ test.describe('Fallas conocidas', () => {
         await expect(page.locator('#navbarNav')).not.toHaveClass(/show/);
     });
 
-    test('"Let\'s go!" apunta a un ancla que existe', async ({ page }) => {
-        test.fail();
-        await page.goto('/index.html');
-        const href = await page.locator('.more-link').getAttribute('href');
-        await expect(page.locator(href)).toHaveCount(1);
-    });
-
-    test('no hay enlaces vacíos ni de ejemplo', async ({ page }) => {
-        test.fail();
-        await page.goto('/index.html');
-        await expect(page.locator('a[href="#"], a[href*="your-github"], a[href*="project2.com"]'))
-            .toHaveCount(0);
-    });
-
-    test('todas las imágenes tienen alt', async ({ page }) => {
-        test.fail();
-        await page.goto('/index.html');
-        await expect(page.locator('img:not([alt])')).toHaveCount(0);
-    });
-
     for (const path of PAGES) {
-        test(`${path} tiene meta descripción`, async ({ page }) => {
-            test.fail();
+        test(`${path}: todos los links llevan a un destino que existe`, async ({ page, request }) => {
             await page.goto(path);
+            const links = await page.evaluate(() =>
+                [...document.querySelectorAll('a')].map((a) => ({ raw: a.getAttribute('href'), url: a.href })));
+            const origin = new URL(page.url()).origin;
+
+            for (const { raw, url } of links) {
+                expect(raw, 'link sin destino').toBeTruthy();
+                expect(raw).not.toBe('#');
+                // Los links externos y mailto no se visitan, para no depender de la red
+                if (!url.startsWith(origin)) continue;
+
+                const { pathname, hash } = new URL(url);
+                const response = await request.get(pathname);
+                expect(response.ok(), url).toBeTruthy();
+                if (hash) {
+                    expect(await response.text(), url).toContain(`id="${hash.slice(1)}"`);
+                }
+            }
+        });
+
+        test(`${path}: imágenes con alt y meta descripción`, async ({ page }) => {
+            await page.goto(path);
+            await expect(page.locator('img:not([alt])')).toHaveCount(0);
             await expect(page.locator('meta[name="description"]')).toHaveCount(1);
         });
     }
