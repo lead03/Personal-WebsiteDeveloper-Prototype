@@ -6,14 +6,39 @@ document.addEventListener("DOMContentLoaded", function () {
     const presentationDiv = document.querySelector('.presentation');
     const navbarDiv = document.getElementById('navbar');
 
-    // Primero mover la página al tope antes de deshabilitar el scroll
-    window.scrollTo(0, 0);
-    disableScroll(); // Luego deshabilitar el scroll
+    // Evita que el navegador restaure la posición de scroll previa al recargar
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
 
-    presentationDiv.style.opacity = 0;
-    navbarDiv.style.opacity = 0;
-    typeText(true, line1TypingElement, line1TextToType, startSecondLineAnimation);
-    line2TypingElement.textContent = '';
+    const navigationEntry = performance.getEntriesByType('navigation')[0];
+    const isReload = navigationEntry && navigationEntry.type === 'reload';
+
+    if (window.location.hash && !isReload) {
+        // Llegada desde un link a una sección (ej: index.html#stack): sin animación, directo a la sección
+        line1TypingElement.innerHTML = line1TextToType;
+        line2TypingElement.innerHTML = line2TextToType;
+        applyGradientToHighlights();
+        // Se espera a 'load' para que las imágenes ya hayan definido la altura final de la página
+        window.addEventListener('load', function () {
+            const target = document.querySelector(window.location.hash);
+            if (target) {
+                target.scrollIntoView({ behavior: 'instant' });
+            }
+        });
+    } else {
+        // Al recargar (o entrar sin hash) siempre se arranca desde el tope con la animación
+        if (isReload && window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+        disableScroll();
+
+        presentationDiv.style.opacity = 0;
+        navbarDiv.style.opacity = 0;
+        typeText(true, line1TypingElement, line1TextToType, startSecondLineAnimation);
+        line2TypingElement.textContent = '';
+    }
 
     function typeText(removeCursor, typingElement, textToType, callback, index = 0) {
         if (index < textToType.length) {
@@ -70,8 +95,4 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    window.onbeforeunload = function () {
-        // Mueve la página al principio antes de que se recargue
-        window.scrollTo(0, 0);
-    };
 });

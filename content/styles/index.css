@@ -445,6 +445,36 @@ body::before {
 }
 
 
+/* Experience Section */
+#experience .experience-timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    border-left: 3px solid var(--primary-color);
+}
+
+#experience .experience-item {
+    margin: 0 0 2rem 1.5rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: var(--mask-light);
+    color: var(--text-color);
+}
+
+#experience .experience-item:last-child {
+    margin-bottom: 0;
+}
+
+#experience .experience-item h3 {
+    font-size: 1.4em;
+    margin-bottom: 0.5rem;
+}
+
+#experience .experience-item p {
+    margin: 0;
+    line-height: 1.6;
+}
+
 /* Sección de Portafolio */
 #portfolio .custom-card {
     display: flex;
